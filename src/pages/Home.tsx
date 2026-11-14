@@ -8,6 +8,7 @@ import { SampleQuestions } from '@/components/quiz/SampleQuestions';
 import { StructuredData } from '@/components/common/StructuredData';
 import { buildSiteUrl, SITE_NAME } from '@/config/site';
 import { ARTICLES } from '@/content/articles';
+import { BLOG_POSTS } from '@/content/blog';
 import { NEWS_WEEKLY_REPORTS } from '@/content/newsWeekly';
 import { GLOSSARY_TERMS } from '@/content/glossary';
 import { OPERATOR_CONTACT, OPERATOR_NAME } from '@/content/legalMeta';
@@ -170,6 +171,13 @@ export function Home(): JSX.Element {
               to="/news"
               title="ラーメンニュース週報"
               description="YouTube で紹介したラーメンの話題を毎週金曜にまとめ、再生数ランキングと各話題の背景を解説。"
+            />
+          ) : null}
+          {BLOG_POSTS.length > 0 ? (
+            <ReadingLink
+              to="/blog"
+              title="運営者の食べ歩き記録"
+              description="運営者が実際に食べたラーメンを、自分で撮った写真と感想で記録。お店の情報は公式サイトで確認して掲載。"
             />
           ) : null}
           <ReadingLink

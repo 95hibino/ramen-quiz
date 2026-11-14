@@ -19,6 +19,7 @@
 import { ARTICLES } from '../src/content/articles';
 import { REGIONAL_RAMEN } from '../src/data/regionalRamen';
 import { NEWS_WEEKLY_REPORTS } from '../src/content/newsWeekly';
+import { BLOG_POSTS } from '../src/content/blog';
 
 /** 公開ページ 1 件の定義。`priority` / `changefreq` は sitemap 用。 */
 export interface PublicRoute {
@@ -91,5 +92,17 @@ export function buildPublicRoutes(): ReadonlyArray<PublicRoute> {
             changefreq: 'monthly' as const,
           })),
         ];
-  return [...STATIC_ROUTES, ...regionDetailRoutes, ...articleRoutes, ...newsRoutes];
+  // 運営者の食べ歩き記録。記事が 1 件以上あるときだけ載せる。
+  const blogRoutes: ReadonlyArray<PublicRoute> =
+    BLOG_POSTS.length === 0
+      ? []
+      : [
+          { path: '/blog', priority: 0.7, changefreq: 'weekly' as const },
+          ...BLOG_POSTS.map((p) => ({
+            path: `/blog/${p.slug}`,
+            priority: 0.7,
+            changefreq: 'monthly' as const,
+          })),
+        ];
+  return [...STATIC_ROUTES, ...regionDetailRoutes, ...articleRoutes, ...newsRoutes, ...blogRoutes];
 }

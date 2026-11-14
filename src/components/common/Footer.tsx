@@ -51,6 +51,10 @@ export function Footer(): JSX.Element {
             ニュース週報
           </Link>
           <span aria-hidden="true" className="text-ramen-soy/30">|</span>
+          <Link to="/blog" className="text-ramen-soy/80 hover:text-ramen-chili hover:underline">
+            食べ歩き記録
+          </Link>
+          <span aria-hidden="true" className="text-ramen-soy/30">|</span>
           <Link to="/glossary" className="text-ramen-soy/80 hover:text-ramen-chili hover:underline">
             用語辞典
           </Link>
